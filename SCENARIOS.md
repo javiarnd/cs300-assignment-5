@@ -2,7 +2,7 @@
 
 Pick one scenario and copy its goal into the Plan Before Building section of your submission template.
 
-All four are fictional practice situations, not real clients, so there is nothing to research and no one to interview. Every scenario uses the same requirements and rubric. You may change names, wording, and colors, but keep every required item from the assignment. Optional extra features do not replace required work.
+You may change names, wording, and colors, but keep every required item from the assignment. Optional extra features do not replace required work.
 
 **Your data source.**
 
@@ -31,24 +31,3 @@ Saved lists, logins, a backend, and a complex form are not Assignment 5 requirem
 - Goal: Browse the collection, search by text, and open a bookmarkable detail page.
 - Data: [Fictional books](public/data/books.json), in `public/data/books.json`.
 - Suggested routes: /books for browse; /search?q=robot for search; /books/:id for detail; a separate not-found page.
-
-## Activity Directory
-
-- Who uses it: Casey, a volunteer finding a fictional club activity.
-- Goal: Browse activities, search titles and creators, and share an activity's detail URL.
-- Data: [Fictional activities](public/data/events.json), in `public/data/events.json`.
-- Suggested routes: /activities; /search?q=study; /activities/:id; not-found.
-
-## Hobby-Resource Directory
-
-- Who uses it: Ren, a club member finding a useful practice resource.
-- Goal: Browse resources, filter or search through a URL value, and share one resource's details.
-- Data: [Fictional resources](public/data/resources.json), in `public/data/resources.json`.
-- Suggested routes: /resources; /search?q=web; /resources/:id; not-found.
-
-## Game Directory
-
-- Who uses it: Taylor, a fictional club member comparing practice games.
-- Goal: Browse games, search titles and creators, and share a bookmarkable game detail page.
-- Data: [Fictional games](public/data/games.json), in `public/data/games.json`.
-- Suggested routes: /games for browse; /search?q=puzzle for search; /games/:id for detail; not-found.

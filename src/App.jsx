@@ -1,10 +1,22 @@
 import "./styles.css";
+import { Routes, Route } from "react-router";
+import Header from "./Header.jsx";
+import BookListPage from "./BookListPage.jsx";
+import BookDetailPage from "./BookDetailPage.jsx";
+import SearchResultPage from "./SearchResultPage.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function App() {
   return (
-    <main>
-      <h1>Your application starts here</h1>
-      {/* Build your own components, state, routes where required, and interactions. */}
-    </main>
+  <>
+    <Header />
+    <Routes>
+      <Route path="/" element={<Navigate to="/books" replace />} />
+      <Route path="/books" element={<BookListPage/>} />
+      <Route path="/books/:id" element={<BookDetailPage/>} />
+      <Route path="/search" element={<SearchResultPage/>} />
+      <Route path="*" element={<NotFoundPage/>} />
+    </Routes>
+  </>
   );
 }
