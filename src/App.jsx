@@ -5,7 +5,6 @@ import BookListPage from "./BookListPage.jsx";
 import BookDetailPage from "./BookDetailPage.jsx";
 import SearchResultPage from "./SearchResultPage.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
-import SearchFilter from "./SearchFilter.jsx";
 
 export default function App() {
   return (
