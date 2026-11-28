@@ -2,6 +2,7 @@
 
 - Javier Aranda
 - Scenario: Book Catalog
-- Live URL:
+- Live URL: https://javiarnd.github.io/cs300-assignment-5/
 - How to run the app: `npm ci`, `npm run dev`, and `npm test`.
 - Description: 
+

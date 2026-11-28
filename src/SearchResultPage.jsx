@@ -1,12 +1,69 @@
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
+import BookList from "./BookList.jsx";
+import EmptyRequest from "./EmptyRequest.jsx";
+import SearchFilter from "./SearchFilter.jsx";
 
 export default function SearchResultPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const q = searchParams.get("q") ?? "";
+  
+  const [status, setStatus] = useState("loading");
+  const [books, setBooks] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function loadBooks() {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
+        if (!response.ok) {
+          throw new Error("Could not fetch data for that resource")
+        }
+        const data = await response.json();
+        setBooks(data);
+        setStatus("success");
+        setError(null);
+      } catch (err) {
+        setError("We couldn't load the books. Check your connection and try again.");
+        setStatus("error");
+      }
+    }
+    loadBooks();
+  }, []);
+
+  const query = q.trim().toLowerCase();
+  const matches = books.filter((book) => 
+    (book.title || '').toLowerCase().includes(query) ||
+    (book.creator || '').toLowerCase().includes(query)
+  );
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get("q").trim();
+    setSearchParams(value ? { q: value } : {});
+  }
+  
   return (
-    <main>
+    <>
       <h1>Search results</h1>
-      <p>Searching for: {q}</p>
-    </main>
+      
+      <SearchFilter key={q} q={q} handleSubmit={handleSubmit} />
+
+      {status === "loading" && <p role="status">Loading books...</p>}
+
+      {status === "error" && <p role="alert">{error}</p>}
+
+      {status === "success" && books.length === 0 && (
+        <EmptyRequest message="No books to show." />
+      )}
+
+      {status === "success" && books.length > 0 && matches.length === 0 && (
+        <EmptyRequest message={`No books match "${q}".`} />
+      )}
+
+      {status === "success" && matches.length > 0 && (
+        <BookList books={matches} />
+      )}
+    </>
   );
 }
