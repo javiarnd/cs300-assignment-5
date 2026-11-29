@@ -8,7 +8,7 @@ import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function App() {
   return (
-  <main>
+  <>
     <Header />
     <Routes>
       <Route path="/" element={<Navigate to="/books" replace />} />
@@ -17,6 +17,6 @@ export default function App() {
       <Route path="/search" element={<SearchResultPage/>} />
       <Route path="*" element={<NotFoundPage/>} />
     </Routes>
-  </main>
+  </>
   );
 }

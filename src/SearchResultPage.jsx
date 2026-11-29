@@ -6,30 +6,41 @@ import SearchFilter from "./SearchFilter.jsx";
 
 export default function SearchResultPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const q = searchParams.get("q") ?? "";
-  
   const [status, setStatus] = useState("loading");
   const [books, setBooks] = useState([]);
   const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+
+  const q = searchParams.get("q") ?? "";
 
   useEffect(() => {
+    let ignore = false;
+    setStatus("loading");
+
     async function loadBooks() {
       try {
         const response = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
         if (!response.ok) {
-          throw new Error("Could not fetch data for that resource")
+          throw new Error("Could not fetch data for that resource");
         }
         const data = await response.json();
+        if (ignore) return;
         setBooks(data);
         setStatus("success");
         setError(null);
-      } catch (err) {
+      } catch {
+        if (ignore) return;
         setError("We couldn't load the books. Check your connection and try again.");
         setStatus("error");
       }
     }
+
     loadBooks();
-  }, []);
+
+    return () => {
+      ignore = true;
+    };
+  }, [attempt]);
 
   const query = q.trim().toLowerCase();
   const matches = books.filter((book) => 
@@ -44,14 +55,21 @@ export default function SearchResultPage() {
   }
   
   return (
-    <>
+    <main>
       <h1>Search results</h1>
       
       <SearchFilter key={q} q={q} handleSubmit={handleSubmit} />
 
       {status === "loading" && <p role="status">Loading books...</p>}
 
-      {status === "error" && <p role="alert">{error}</p>}
+      {status === "error" && (
+        <div role="alert">
+          <p>{error}</p>
+          <button type="button" onClick={() => setAttempt((prev) => prev + 1)}>
+            Retry
+          </button>
+        </div>
+      )}
 
       {status === "success" && books.length === 0 && (
         <EmptyRequest message="No books to show." />
@@ -64,6 +82,6 @@ export default function SearchResultPage() {
       {status === "success" && matches.length > 0 && (
         <BookList books={matches} />
       )}
-    </>
+    </main>
   );
 }
