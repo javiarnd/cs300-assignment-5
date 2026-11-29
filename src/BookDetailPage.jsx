@@ -17,6 +17,10 @@ export default function BookDetailPage() {
   }, [id]);
 
   useEffect(() => {
+    document.title = book ? `${book.title} | Book Details` : "Book Details | Your Reading Library";
+  }, [book]);
+
+  useEffect(() => {
     let ignore = false;
     setStatus("loading");
 

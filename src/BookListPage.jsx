@@ -15,6 +15,10 @@ export default function BookListPage() {
   }, []);
 
   useEffect(() => {
+    document.title = "All books | Your Reading Library";
+  }, []);
+
+  useEffect(() => {
     let ignore = false;
     setStatus("loading");
 

@@ -19,6 +19,10 @@ export default function SearchResultPage() {
   }, []);
 
   useEffect(() => {
+    document.title = q ? `Search: ${q} | Book Search` : "Search | Your Reading Library";
+  }, [q]);
+
+  useEffect(() => {
     let ignore = false;
     setStatus("loading");
 

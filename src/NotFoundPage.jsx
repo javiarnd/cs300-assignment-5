@@ -8,6 +8,10 @@ export default function NotFoundPage() {
     headingRef.current?.focus();
   }, []);
 
+  useEffect(() => {
+    document.title = "Page not found | Your Reading Library";
+  }, []);
+
   return (
     <main>
       <h1 ref={headingRef} tabIndex={-1}>Page not found</h1>
