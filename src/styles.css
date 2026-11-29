@@ -38,18 +38,6 @@ main {
   text-underline-offset: 3px;
 }
 
-.book-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
-}
-
-@media (max-width: 600px) {
-  .book-list {
-    grid-template-columns: 1fr;
-  }
-}
-
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
