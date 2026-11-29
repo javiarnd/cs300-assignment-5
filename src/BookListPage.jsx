@@ -1,13 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BookList from "./BookList.jsx";
 import EmptyRequest from "./EmptyRequest.jsx";
 
 
 export default function BookListPage() {
+  const headingRef = useRef(null);
   const [status, setStatus] = useState("loading");
   const [books, setBooks] = useState([]);
   const [error, setError] = useState(null);
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     let ignore = false;
@@ -40,7 +45,7 @@ export default function BookListPage() {
 
   return (
     <main>
-      <h1>All books</h1>
+      <h1 ref={headingRef} tabIndex={-1}>All books</h1>
       {status === "loading" && <p role="status">Loading books...</p>}
 
       {status === "error" && (

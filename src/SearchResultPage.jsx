@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import BookList from "./BookList.jsx";
 import EmptyRequest from "./EmptyRequest.jsx";
 import SearchFilter from "./SearchFilter.jsx";
 
 export default function SearchResultPage() {
+  const headingRef = useRef(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const [status, setStatus] = useState("loading");
   const [books, setBooks] = useState([]);
@@ -12,6 +13,10 @@ export default function SearchResultPage() {
   const [attempt, setAttempt] = useState(0);
 
   const q = searchParams.get("q") ?? "";
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     let ignore = false;
@@ -56,7 +61,7 @@ export default function SearchResultPage() {
   
   return (
     <main>
-      <h1>Search results</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Search results</h1>
       
       <SearchFilter key={q} q={q} handleSubmit={handleSubmit} />
 

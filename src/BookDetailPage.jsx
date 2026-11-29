@@ -1,15 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router";
 import EmptyRequest from "./EmptyRequest.jsx";
 
 export default function BookDetailPage() {
   const { id } = useParams();
+  const headingRef = useRef(null);
   const [status, setStatus] = useState("loading");
   const [books, setBooks] = useState([]);
   const [error, setError] = useState(null);
   const [attempt, setAttempt] = useState(0);
 
   const book = books.find((b) => b.id === id);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [id]);
 
   useEffect(() => {
     let ignore = false;
@@ -42,7 +47,7 @@ export default function BookDetailPage() {
 
   return (
     <main>
-      <h1>Book details</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Book details</h1>
 
       {status === "loading" && <p role="status">Loading book...</p>}
 

@@ -1,9 +1,16 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 export default function NotFoundPage() {
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
     <main>
-      <h1>Page not found</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Page not found</h1>
       <p>We couldn't find that page.</p>
       <Link to="/books">Back to all books</Link>
     </main>
