@@ -27,7 +27,7 @@ export default function BookDetailPage() {
 
     async function loadBooks() {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/incomplete.json`);
+        const response = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
         if (!response.ok) {
           throw new Error("Could not fetch data for that resource");
         }
