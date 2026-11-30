@@ -31,3 +31,11 @@ Saved lists, logins, a backend, and a complex form are not Assignment 5 requirem
 - Goal: Browse the collection, search by text, and open a bookmarkable detail page.
 - Data: [Fictional books](public/data/books.json), in `public/data/books.json`.
 - Suggested routes: /books for browse; /search?q=robot for search; /books/:id for detail; a separate not-found page.
+
+My video covers:
+☐  Direct navigation by URL, refresh, and browser back and forward.
+☐  Not-found or request-failure recovery.
+☐  One route-controlled request traced from the URL to the displayed data.
+☐  How rapid navigation avoids stale results, with a check.
+☐  One automated test, run and explained, and the improvement.
+☐  My AI assistance or nonuse and how I verified the submitted work.
