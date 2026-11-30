@@ -49,7 +49,7 @@ export default function BookListPage() {
 
   return (
     <main>
-      <h1 ref={headingRef} tabIndex={-1}>All books</h1>
+      <h1 ref={headingRef} tabIndex={-1}>All Books</h1>
       {status === "loading" && <p role="status">Loading books...</p>}
 
       {status === "error" && (

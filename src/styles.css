@@ -1,44 +1,213 @@
+@import url('fonts.css');
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #1f2933;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+    --line: #333;
+    --accent: #2f5d8a;
+    --accent-light: #e6eef6;
+    --error: #b42318;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Google Sans", sans-serif;
+}
+
 main {
-    font-family: Arial, Helvetica, sans-serif;
+    max-width: 1000px;
+    margin: 0;
+    padding: 1rem;
 }
 
-.nav-link-container {
-    font-family: monospace;
-    display: flex;
-    justify-content: space-around;
-    gap: 1rem;
-    background-color: silver;
-    padding: .4rem .3rem;
-    border-radius: 5px;
-}
-
-.nav-link-container a {
-    border-radius: 5px;
-    padding: .15rem .6rem;
-    background-color:lightgray;
-    color: #333;
-    text-decoration: none;
-    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .1s ease;
-}
-
-.nav-link-container a:hover{
-    background-color: #8a94a0;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
-}
-
-.nav-link-container a:active {
-    transform: translateY(1px);
-    box-shadow: none;
-}   
-
-.nav-link-container a.active {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+h1 {
+    font-size: 1.5rem;
+    margin: .25rem 0 1rem 0;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.site-header {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem 1rem 0;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.emphazied-font {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+}
+
+.header-bar {
+    height: .6px;
+    background: var(--line);
+}
+
+.site-subtitle {
+    font-size: 1rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.nav-link-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  border: .5px solid var(--line);
+  border-radius: 5px;
+  
+}
+
+.nav-link-container a {
+    font-family: monospace;
+    padding: 0.35rem 1rem;
+    border-radius: 5px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link-container a:hover {
+    background: var(--accent-light);
+}
+
+.nav-link-container a.active {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+button {
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background: #244a6e;
+}
+
+.search-filter,
+.book-card,
+.book-detail {
+    background: var(--card);
+    border: .5px solid var(--line);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-filter label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid #8a94a0;
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.book-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.book-card {
+    margin: 0;
+    height: 100%;
+    font-family: monospace;
+}
+
+.book-card h2,
+.book-detail h2 {
+    font-family: "Google Sans", sans-serif;
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.book-card p,
+.book-detail p {
+    margin: 0 0 0.5rem;
+    line-height: 1.4;
+}
+
+.book-card a {
+    display: inline-block;
+    padding: 0.2rem 0.4rem;     
+    margin-left: -0.5rem;       
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--accent-light);
+}
+
+[role="status"] {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-light);
+}
+
+[role="alert"] {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--error);
+    background: #fff5f4;
+}
+
+[role="alert"] p {
+    margin: 0;
+}
+
+.empty-request {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 0.75rem;
+  }
+
+  .site-title {
+    font-size: 1.3rem;
+  }
+
+  .book-list {
+    grid-template-columns: 1fr;
+  }
 }

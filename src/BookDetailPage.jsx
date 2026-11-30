@@ -51,7 +51,7 @@ export default function BookDetailPage() {
 
   return (
     <main>
-      <h1 ref={headingRef} tabIndex={-1}>Book details</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Book Details</h1>
 
       {status === "loading" && <p role="status">Loading book...</p>}
 

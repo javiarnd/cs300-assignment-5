@@ -65,7 +65,7 @@ export default function SearchResultPage() {
   
   return (
     <main>
-      <h1 ref={headingRef} tabIndex={-1}>Search results</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Search Results</h1>
       
       <SearchFilter key={q} q={q} handleSubmit={handleSubmit} />
 
