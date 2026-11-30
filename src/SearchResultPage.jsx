@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import BookList from "./BookList.jsx";
 import EmptyRequest from "./EmptyRequest.jsx";
 import SearchFilter from "./SearchFilter.jsx";
+import { cleanBook } from "./cleanBook.js";
 
 export default function SearchResultPage() {
   const headingRef = useRef(null);
@@ -34,7 +35,8 @@ export default function SearchResultPage() {
         }
         const data = await response.json();
         if (ignore) return;
-        setBooks(data);
+        const cleanedBooks = Array.isArray(data) ? data.map(cleanBook) : [];
+        setBooks(cleanedBooks);
         setStatus("success");
         setError(null);
       } catch {

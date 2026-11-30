@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router";
 import EmptyRequest from "./EmptyRequest.jsx";
+import { cleanBook } from "./cleanBook.js";
 
 export default function BookDetailPage() {
   const { id } = useParams();
@@ -26,13 +27,14 @@ export default function BookDetailPage() {
 
     async function loadBooks() {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
+        const response = await fetch(`${import.meta.env.BASE_URL}data/incomplete.json`);
         if (!response.ok) {
           throw new Error("Could not fetch data for that resource");
         }
         const data = await response.json();
         if (ignore) return;
-        setBooks(data);
+        const cleanedBooks = Array.isArray(data) ? data.map(cleanBook) : [];
+        setBooks(cleanedBooks);
         setStatus("success");
         setError(null);
       } catch {
@@ -79,7 +81,7 @@ export default function BookDetailPage() {
       {status === "success" && book && (
         <article className="book-detail">
           <h2>{book.title}</h2>
-          <p>By {book.creator}</p>
+          <p>By: {book.creator}</p>
           <p>Category: {book.category}</p>
           <p>Length: {book.minutes} minutes</p>
           <p>{book.description}</p>

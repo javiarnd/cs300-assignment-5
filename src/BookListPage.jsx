@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import BookList from "./BookList.jsx";
 import EmptyRequest from "./EmptyRequest.jsx";
+import { cleanBook } from "./cleanBook.js";
 
 
 export default function BookListPage() {
@@ -30,7 +31,8 @@ export default function BookListPage() {
         }
         const data = await response.json();
         if (ignore) return;
-        setBooks(data);
+        const cleanedBooks = Array.isArray(data) ? data.map(cleanBook) : [];
+        setBooks(cleanedBooks);
         setStatus("success");
         setError(null);
       } catch {
