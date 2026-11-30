@@ -56,7 +56,7 @@ export default function BookDetailPage() {
       {status === "loading" && <p role="status">Loading book...</p>}
 
       {status === "error" && (
-        <div role="alert">
+        <div role="alert" className="request-error">
           <p>{error}</p>
           <button type="button" onClick={() => setAttempt((prev) => prev + 1)}>
             Retry
@@ -69,7 +69,7 @@ export default function BookDetailPage() {
       )}
 
       {status === "success" && books.length > 0 && !book &&(
-        <section>
+        <section className="book-not-found">
           <h2>Book not found</h2>
             <p>We couldn't find a book with the id "{id}".</p>
           <Link to="/books">Back to all books</Link>

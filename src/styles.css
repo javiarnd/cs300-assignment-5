@@ -10,8 +10,10 @@
     --card: #ffffff;
     --line: #333;
     --accent: #2f5d8a;
+    --accent-mid: #8aa5c0;
     --accent-light: #e6eef6;
     --error: #b42318;
+    --error-light: #fff5f4;
 }
 
 body {
@@ -45,7 +47,7 @@ h1 {
 }
 
 .site-title {
-    font-size: 1.5rem;
+    font-size: 2.1rem;
     font-weight: 700;
     margin: 0 0 0.75rem;
 }
@@ -61,7 +63,7 @@ h1 {
 }
 
 .site-subtitle {
-    font-size: 1rem;
+    font-size: 1.2rem;
     margin: 0.75rem 0 1rem;
 }
 
@@ -70,6 +72,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-evenly;
   gap: 0.5rem;
+  padding: .2rem 0rem;
   border: .5px solid var(--line);
   border-radius: 5px;
   
@@ -161,50 +164,102 @@ input {
 
 .book-card p,
 .book-detail p {
+    font-family: monospace;
     margin: 0 0 0.5rem;
     line-height: 1.4;
 }
 
-.book-card a {
+.book-card a,
+.book-detail a,
+.book-not-found a,
+.not-found a {
     display: inline-block;
     padding: 0.2rem 0.4rem;     
-    margin-left: -0.5rem;       
+    margin-left: -0.4rem;       
     color: var(--accent);
     font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--accent-light);
+    border: .5px solid var(--accent-mid);
+    transition: color 0.2s ease;
+}
+
+.book-card a:hover,
+.book-detail a:hover,
+.book-not-found a:hover,
+.not-found a:hover {
+    color: var(--accent-mid);
 }
 
 [role="status"] {
     padding: 0.75rem 1rem;
+    border: .5px solid var(--line);
     border-left: 4px solid var(--accent);
     background: var(--accent-light);
+    font-family: monospace;
 }
 
-[role="alert"] {
+.request-error {
     padding: 0.75rem 1rem;
+    border: .5px solid var(--line);
     border-left: 4px solid var(--error);
-    background: #fff5f4;
+    background: var(--error-light);
+    font-family: monospace;
 }
 
-[role="alert"] p {
+.request-error p {
     margin: 0;
+    color: var(--error);
+    font-weight: 600;
 }
 
 .empty-request {
-    padding: 0.75rem 1rem;
+    padding: 1.5rem 1rem;
     border: 1px dashed var(--line);
-    border-radius: 8px;
     background: var(--card);
+    text-align: center;
+    font-family: monospace;
+}
+
+.book-not-found {
+    padding: 1rem;
+    border: .5px solid var(--line);
+    border-left: 4px solid var(--error);
+    background: var(--error-light);
+}
+
+.book-not-found h2 {
+    margin: 0 0 0.5rem;
+    font-family: "Google Sans", sans-serif;
+    font-size: 1.2rem;
+    color: var(--error);
+}
+
+.book-not-found p {
+    margin: 0 0 0.5rem;
+    font-family: monospace;
+    line-height: 1.4;
+}
+
+.not-found {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.not-found h1 {
+    color: var(--error);
+}
+
+.not-found p {
+    font-family: monospace;
+}
+
+.not-found a {
+    margin-left: 0;
 }
 
 @media (max-width: 600px) {
   main {
     padding: 0.75rem;
-  }
-
-  .site-title {
-    font-size: 1.3rem;
   }
 
   .book-list {

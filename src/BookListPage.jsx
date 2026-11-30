@@ -53,7 +53,7 @@ export default function BookListPage() {
       {status === "loading" && <p role="status">Loading books...</p>}
 
       {status === "error" && (
-        <div role="alert">
+        <div role="alert" className="request-error">
           <p>{error}</p>
           <button type="button" onClick={() => setAttempt((prev) => prev + 1)}>
             Retry
